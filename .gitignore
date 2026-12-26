@@ -1,0 +1,41 @@
+# Flash dumps contain WiFi credentials and MAC-bound data - never publish
+/backups/
+*full8MB*
+/notes-private/
+
+# Third-party binaries, and what goes with them
+/clock-esptool.exe
+/read-clock.ps1
+/stub32.json
+/elekstubeips-2.1.6/
+
+# Build output
+.pio/
+node_modules/
+
+# Third-party clones, re-cloned when needed (EleksTubeHAX provides esptool.exe for the scripts)
+/EleksTubeHAX/
+/EleksTubeIPS/
+
+# Links from the old folder names to the new ones, for scripts on one computer
+/ipstube-fork-h401/
+
+# Built firmware and its .elf: a core dump only decodes with the .elf of the image that ran (large)
+builds/
+
+# Faces by others, some without a licence. The publishable ones are in clock-faces/
+/private-clock-faces/
+
+# Large, and can be made again: the 8-bit faces come with a release, and the galleries show every face
+clock-faces/8bit/
+clock-faces/previews/
+
+# Verdicts of the review page, and the faces it took out
+clock-faces/review.json*
+rejected-faces/
+
+__pycache__/
+
+# A font without a known licence: only the pattern of its ten digits is in LiveOddScenes.cpp
+/gas.TTF
+/simulator/live/*.inc

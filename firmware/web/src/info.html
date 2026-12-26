@@ -1,0 +1,322 @@
+        <div data-role="page" id="Info">
+            <link rel="stylesheet" href="/theme.css">
+            <script src="/theme.js"></script>
+			<script>
+			(function () {
+				if (typeof window.updateElements === "function" && !window.updateElements._infoPatched) {
+					var origUpdateElements = window.updateElements;
+
+					window.updateElements = function (values) {
+						var isInfoPage = $("#Info").hasClass("ui-page-active") || $("#clock-info").length > 0;
+
+						if (isInfoPage && values && typeof values === "object") {
+							// 1. Render #clock-info cells safely with .text() and delete them from `values`
+							//    so the old app.html never runs its unsafe [value='...'] selector or .html() on them
+							Object.keys(values).forEach(function (key) {
+								var $cell = $("#clock-info #" + key);
+								if ($cell.length > 0) {
+									$cell.text(values[key]);
+									delete values[key];
+								}
+							});
+
+							// 2. Remove any optional rows that were not populated by this payload
+							$("#clock-info tbody tr.optional-row").each(function () {
+								if ($(this).find("td").text().trim() === "...") {
+									$(this).remove();
+								}
+							});
+						}
+
+						// Pass any remaining keys (or non-Info page payloads) to original updateElements
+						origUpdateElements.call(this, values);
+					};
+
+					window.updateElements._infoPatched = true;
+				}
+			})();
+			</script>
+
+            <div data-role="header" data-position="fixed">
+                <h1>Info</h1>
+				<a href="#mainMenu" data-rel="main-menu-panel" class="ui-btn ui-btn-left ui-btn-icon-notext ui-icon-bars ui-corner-all"></a>
+		        <a href="https://github.com/Toon-nooT/ipstube-h401/blob/main/firmware/docs/user-guide.md#info" target="_blank" title="Help" class="ui-btn ui-btn-right ui-btn-icon-notext ui-icon-info ui-corner-all"></a>
+		        <a href="#" onclick="toggleTheme();return false;" title="Theme: light, dark, or follow system" class="ui-btn ui-btn-right ui-btn-icon-notext ui-icon-theme ui-corner-all"></a>
+            </div>
+            <div data-role="content">
+				<table data-role="table" id="clock-info" data-mode="columntoggle:none" class="ui-responsive table-stripe">
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th>Value</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr><th>Made&nbsp;by</th><td>Toon Beerten, from <a href="https://github.com/judge2005/EleksTubeIPS" target="_blank" rel="noopener noreferrer">EleksTubeIPS</a> by Paul Andrews</td></tr>
+						<tr><th>Project</th><td><a href="https://github.com/Toon-nooT/ipstube-h401" target="_blank" rel="noopener noreferrer">github.com/Toon-nooT/ipstube-h401</a></td></tr>
+						<tr><th>Description</th><td id="description">...</td></tr>
+						<tr><th>Software&nbsp;Rev</th><td id="software_revision">...</td></tr>
+						<tr><th>IP&nbsp;Address</th><td id="wifi_ip_address">...</td></tr>
+						<tr><th>MAC&nbsp;Address</th><td id="wifi_mac_address">...</td></tr>
+						<tr><th>Connected&nbsp;To</th><td id="wifi_ssid">...</td></tr>
+						<tr><th>Access&nbsp;Point</th><td id="wifi_ap_ssid">...</td></tr>
+						<tr><th>MQTT&nbsp;ID</th><td id="mqtt_id">...</td></tr>
+						<tr><th>Hostname</th><td id="hostname">...</td></tr>
+						<tr><th>Chip&nbsp;Rev</th><td id="esp_chip_id">...</td></tr>
+						<tr><th>Free&nbsp;Heap</th><td id="esp_free_heap">...</td></tr>
+						<tr class="optional-row"><th>Free&nbsp;IRAM&nbsp;Heap</th><td id="esp_free_iram_heap">...</td></tr>
+						<tr class="optional-row"><th>Free&nbsp;PSRAM</th><td id="esp_free_psram">...</td></tr>
+						<tr><th>Heap&nbsp;Low&nbsp;Water&nbsp;Mark</th><td id="esp_free_heap_min">...</td></tr>
+						<tr><th>Largest&nbsp;Free&nbsp;Heap&nbsp;Block</th><td id="esp_max_alloc_heap">...</td></tr>
+						<tr><th>Sketch&nbsp;Size</th><td id="esp_sketch_size">...</td></tr>
+						<tr><th>Free&nbsp;Sketch&nbsp;Space</th><td id="esp_sketch_space">...</td></tr>
+						<tr><th>File&nbsp;System&nbsp;Size</th><td id="fs_size">...</td></tr>
+						<tr><th>Free&nbsp;File&nbsp;System&nbsp;Space</th><td id="fs_free">...</td></tr>
+						<tr class="optional-row"><th>Live&nbsp;Face</th><td id="live_speed">...</td></tr>
+						<tr><th>Uptime</th><td id="up_time">...</td></tr>
+						<tr class="optional-row"><th>RTC&nbsp;State</th><td id="rtc_state">...</td></tr>
+						<tr><th>Last&nbsp;Sync&nbsp;Time</th><td id="sync_time">...</td></tr>
+						<tr><th>Sync&nbsp;Failed&nbsp;Msg</th><td id="sync_failed_msg">...</td></tr>
+						<tr><th>Sync&nbsp;Failed&nbsp;Count</th><td id="sync_failed_cnt">...</td></tr>
+					</tbody>
+				</table>
+				<!-- From /hardware, see HardwareInfo.h -->
+				<div id="hardware" style="display:none">
+					<h3>Hardware</h3>
+					<table class="hw-table"><tbody>
+						<tr><th>Model</th><td id="hw_model"></td></tr>
+						<tr><th>Chip</th><td id="hw_chip"></td></tr>
+						<tr><th>Memory</th><td id="hw_memory"></td></tr>
+						<tr><th>Flash</th><td id="hw_flash"></td></tr>
+					</tbody></table>
+					<h3>What's in the flash</h3>
+					<div class="hw-card">
+						<div class="hw-pie">
+							<svg viewBox="0 0 200 200" role="img" aria-label="The partitions of the flash. The table has the same figures."></svg>
+							<p id="hw_hover" aria-live="polite"></p>
+						</div>
+						<table class="hw-parts"><tbody></tbody></table>
+					</div>
+					<p class="hint">Full colour is in use, the lighter part of it is free.</p>
+				</div>
+				<script>
+					(function () {
+						// What each partition is for, by its "use", and which slice it's in: the small ones share one
+						var USES = {
+							start: ['Starts the chip, and the list of these partitions', 'small'],
+							settings: ['Settings, Wi-Fi password', 'small'],
+							choice: ['Which of the two firmwares to start', 'small'],
+							running: ['Firmware, running now', 'running'],
+							firmware: ['Firmware: the one before, and room for the next', 'other'],
+							files: ['Clock faces, weather icons, slides and the web pages', 'files'],
+							crash: ['Report of the last crash, if there was one', 'small']
+						};
+						var SLICES = [['running', 'Firmware, running now'], ['other', 'The other firmware'], ['files', 'Files'], ['small', 'Starting, settings and crash report']];
+
+						function size(bytes) {
+							return bytes >= 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : bytes >= 1024 ? Math.round(bytes / 1024) + ' KB' : bytes + ' bytes';
+						}
+						function percent(part) {
+							return part.size ? Math.round(part.used * 100 / part.size) : 0;
+						}
+						function use(part) {
+							return USES[part.use] || ['', 'small'];
+						}
+						// A ring's part, from and to as parts of a turn from the top
+						function arc(from, to) {
+							var OUTER = 96, INNER = 58, at = function (r, t) { return (100 + r * Math.sin(t * 2 * Math.PI)).toFixed(2) + ' ' + (100 - r * Math.cos(t * 2 * Math.PI)).toFixed(2); };
+							var large = to - from > .5 ? 1 : 0;
+							return 'M' + at(OUTER, from) + 'A96 96 0 ' + large + ' 1 ' + at(OUTER, to) + 'L' + at(INNER, to) + 'A58 58 0 ' + large + ' 0 ' + at(INNER, from) + 'Z';
+						}
+						function show(hw) {
+							$('#hw_model').text(hw.model);
+							$('#hw_chip').text(hw.chip + ', revision ' + hw.revision + ', ' + hw.cores + (hw.cores == 1 ? ' core' : ' cores') + ' at ' + hw.mhz + ' MHz');
+							$('#hw_memory').text(size(hw.ram) + ' for the firmware to use' + (hw.psram ? ', and ' + size(hw.psram) + ' PSRAM' : hw.chip.indexOf('R2') > 0 ? '. The chip has 2 MB PSRAM inside, which this firmware does not use' : ', no PSRAM'));
+							$('#hw_flash').text(size(hw.flash) + ' at ' + hw.flash_mhz + ' MHz');
+
+							var parts = hw.partitions.sort(function (a, b) { return a.address - b.address; });
+							var rows = $('#hardware .hw-parts tbody').empty();
+							parts.forEach(function (part) {
+								var row = $('<tr><td><span class="hw-swatch"></span></td><th></th><td class="hw-used"><span></span><div class="hw-bar"><i></i></div></td></tr>');
+								row.find('.hw-swatch').addClass('hw-' + use(part)[1]);
+								row.find('th').text(part.name).append($('<small>').text(use(part)[0]));
+								row.find('.hw-used span').text(size(part.used) + ' of ' + size(part.size) + ', ' + percent(part) + '%');
+								row.find('i').addClass('hw-' + use(part)[1]).css('width', percent(part) + '%');
+								rows.append(row);
+							});
+
+							var svg = $('#hardware svg').empty()[0], all = parts.reduce(function (n, p) { return n + p.size; }, 0), used = 0, at = 0;
+							parts.forEach(function (p) { used += p.used; });
+							var idle = size(used) + ' of ' + size(hw.flash) + ' in use';
+							$('#hw_hover').text(idle);
+							SLICES.forEach(function (slice) {
+								var mine = parts.filter(function (p) { return use(p)[1] === slice[0]; });
+								var sum = { size: 0, used: 0 };
+								mine.forEach(function (p) { sum.size += p.size; sum.used += p.used; });
+								if (!sum.size) {
+									return;
+								}
+								var g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), end = at + sum.size / all, full = at + sum.used / all;
+								[[at, full, ''], [full, end, ' hw-free']].forEach(function (s) {
+									if (s[1] - s[0] < .0005) {
+										return;
+									}
+									var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+									path.setAttribute('d', arc(s[0], Math.min(s[1], s[0] + .9999)));
+									path.setAttribute('class', 'hw-slice hw-' + slice[0] + s[2]);
+									g.appendChild(path);
+								});
+								$(g).on('mouseenter click', function () {
+									$('#hw_hover').text(slice[1] + ': ' + size(sum.used) + ' of ' + size(sum.size) + ', ' + percent(sum) + '%');
+								}).on('mouseleave', function () { $('#hw_hover').text(idle); });
+								svg.appendChild(g);
+								at = end;
+							});
+							$('#hardware').show();
+						}
+						fetch('/hardware', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (hw) { if (hw) show(hw); }).catch(function () {});
+					})();
+				</script>
+				<style>
+					#hardware { --hw-running: #257de0; --hw-other: #f47230; --hw-files: #00b894; --hw-small: #f2a600; }
+					@media (prefers-color-scheme: dark) { :root:not(.light) #hardware { --hw-running: #338ced; --hw-other: #e76624; --hw-files: #00a888; --hw-small: #d28e05; } }
+					:root.dark #hardware { --hw-running: #338ced; --hw-other: #e76624; --hw-files: #00a888; --hw-small: #d28e05; }
+					#hardware h3 { margin: 1.2em 0 .6em; }
+					#hardware .hw-table, #hardware .hw-card { box-sizing: border-box; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+					#hardware table { border-collapse: separate; border-spacing: 0; }
+					#hardware .hw-table th, #hardware .hw-table td { padding: .7em 1.1em; border-bottom: 1px solid var(--line); font-size: .93em; text-align: left; }
+					#hardware .hw-table th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+					#hardware .hw-table tr:last-child > * { border-bottom: 0; }
+					#hardware .hw-card { padding: 16px; }
+					#hardware .hw-pie { position: relative; width: 220px; max-width: 100%; margin: 0 auto 14px; }
+					#hardware svg { display: block; width: 100%; }
+					#hardware #hw_hover { position: absolute; inset: 24%; display: flex; align-items: center; justify-content: center; margin: 0; font-size: .82em; font-weight: 600; line-height: 1.3; text-align: center; pointer-events: none; }
+					#hardware .hw-slice { stroke: var(--surface); stroke-width: 2; }
+					#hardware .hw-free { fill-opacity: .28; }
+					#hardware g:hover .hw-slice:not(.hw-free) { fill-opacity: .8; }
+					#hardware .hw-running { fill: var(--hw-running); background: var(--hw-running); }
+					#hardware .hw-other { fill: var(--hw-other); background: var(--hw-other); }
+					#hardware .hw-files { fill: var(--hw-files); background: var(--hw-files); }
+					#hardware .hw-small { fill: var(--hw-small); background: var(--hw-small); }
+					#hardware .hw-parts { width: 100%; font-size: .93em; }
+					#hardware .hw-parts th, #hardware .hw-parts td { padding: .55em .5em .55em 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+					#hardware .hw-parts th { font-weight: 600; }
+					#hardware .hw-parts small { display: block; color: var(--muted); font-size: .9em; font-weight: 400; }
+					#hardware .hw-swatch { display: block; width: 12px; height: 12px; margin-top: .25em; border-radius: 3px; }
+					#hardware .hw-used { width: 38%; font-variant-numeric: tabular-nums; }
+					#hardware .hw-bar { height: 6px; margin-top: 5px; border-radius: 3px; background: var(--track); overflow: hidden; }
+					#hardware .hw-bar i { display: block; height: 100%; border-radius: 3px; }
+				</style>
+				<!-- Only on firmware built with DIAGNOSTICS: updateElements() shows the container when its fields arrive -->
+				<div id="diag_last_boot_container" style="display:none">
+					<h3>Diagnostics</h3>
+					<table data-role="table" id="diag-info" data-mode="columntoggle:none" class="ui-responsive table-stripe">
+						<tbody>
+							<tr><th>Last&nbsp;Restart</th><td id="diag_last_boot">...</td></tr>
+							<tr><th>Core&nbsp;Dump</th><td><span id="diag_core_dump">...</span> <a href="/diag/coredump.bin" download data-ajax="false">download</a></td></tr>
+						</tbody>
+					</table>
+					<p>Event log, newest last. <a href="#" id="diag_events_reload">Reload</a> &middot; <a href="/diag/events.log" target="_blank" data-ajax="false">current file</a> &middot; <a href="/diag/events.old.log" target="_blank" data-ajax="false">older</a></p>
+					<pre id="diag_events" class="diag-events"></pre>
+				</div>
+				<script>
+					(function () {
+						function show(text) {
+							var lines = text.trim().split('\n');
+							$('#diag_events').text(lines.slice(-80).join('\n'));
+						}
+						function load() {
+							// Both files: the newest lines may just have rotated into the old one
+							var get = function (url) {
+								return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
+							};
+							Promise.all([get('/diag/events.old.log'), get('/diag/events.log')]).then(function (parts) {
+								show(parts.join('\n') || 'No events yet.');
+							});
+						}
+						$(document).on('pagecontainershow', function (event, ui) {
+							if (ui.toPage && ui.toPage.attr('id') == 'Info' && $('#diag_last_boot_container').is(':visible')) load();
+						});
+						$('#diag_events_reload').on('click', function () { load(); return false; });
+						// The container shows once the info arrives
+						new MutationObserver(function () { if ($('#diag_last_boot_container').is(':visible') && !$('#diag_events').text()) load(); })
+							.observe(document.getElementById('diag_last_boot_container'), { attributes: true, attributeFilter: ['style'] });
+					})();
+				</script>
+				<style>
+					#diag_last_boot_container h3 { margin: 1.2em 0 .6em; }
+					#fw_update .hint { margin: 10px 0; }
+					.diag-events { font-size: 0.75em; max-height: 24em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+						background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+				</style>
+				<!-- Only on firmware built with OTA_UPDATE, which answers /update -->
+				<div id="fw_update" style="display:none">
+					<h3>Update over Wi-Fi</h3>
+					<p id="fw_running"></p>
+					<input type="file" id="fw_file" accept=".bin,.gz" data-role="none">
+					<button type="button" id="fw_install" class="ui-btn ui-btn-inline ui-corner-all" data-role="none">Install</button>
+					<p id="fw_state" role="status"></p>
+					<p class="hint">Choose the <b>firmware.bin</b> of a new version and press Install. Your clock faces, settings and Wi-Fi stay as they are.</p>
+					<p class="hint"><b>If something is wrong with it, the clock goes back by itself.</b> It has room for two versions, and keeps the one that's on it now next to the new one. The new one is on trial until
+					it has worked, with Wi-Fi, for a minute. If it crashes or hangs before that, or stays without Wi-Fi for five minutes, the clock restarts with the version it had. Unplugging it in that first minute does the same,
+					so leave it on.</p>
+				</div>
+				<script>
+					(function () {
+						var running = null, busy = false;
+						function say(text) { $('#fw_state').text(text); }
+						function look() {
+							return fetch('/update', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; });
+						}
+						function show(now) {
+							running = now;
+							$('#fw_running').text('On the clock now: build ' + now.id + (now.trial ? ', on trial: leave the clock on for a minute' : '') + '. (For ' + now.build + ', in ' + now.partition + ')');
+							$('#fw_update').show();
+						}
+						// Until it has worked for a minute. If it goes back meanwhile that's another build.
+						function trial(id) {
+							setTimeout(function () {
+								look().then(function (now) {
+									if (!now || now.trial) return trial(id);
+									show(now);
+									say(now.id == id ? 'It works, so the clock keeps the new version.' : 'The new version did not work. The clock went back to the one before.');
+								}).catch(function () { trial(id); });
+							}, 5000);
+						}
+						// Until the clock has restarted: then its uptime is less than the time that went by
+						function follow(before, since, page) {
+							setTimeout(function () {
+								look().then(function (now) {
+									if (!now || now.uptime * 1000 > Date.now() - since) return follow(before, since, page);
+									busy = false;
+									show(now);
+									say(page ? 'The page is installed. Reload to see it.' : now.id != before ? 'Installed. The new version is on trial now: leave the clock on for a minute.' : now.failed ? 'The new version did not start. The clock went back to the one before.' : 'The clock runs the same version as before.');
+									if (!page && now.id != before) trial(now.id);
+								}).catch(function () {
+									if (Date.now() - since > 180000) { busy = false; say('The clock does not answer. Look at its displays.'); } else follow(before, since, page);
+								});
+							}, 2000);
+						}
+						$('#fw_install').on('click', function () {
+							var file = $('#fw_file')[0].files[0], page = file && file.name == 'app.html.gz';
+							if (busy || !running) return false;
+							if (!file) { say('Choose a file first.'); return false; }
+							busy = true;
+							var form = new FormData(), x = new XMLHttpRequest(), before = running.id;
+							form.append('file', file, file.name);
+							x.open('POST', '/update');
+							x.setRequestHeader('X-Update', '1');
+							x.upload.onprogress = function (e) { say('Sending: ' + Math.round(e.loaded * 100 / e.total) + '%'); };
+							x.onload = function () {
+								say(x.responseText);
+								if (x.status == 200) follow(before, Date.now(), page); else busy = false;
+							};
+							x.onerror = function () { busy = false; say('The connection was lost. The clock still has the version it had.'); };
+							x.send(form);
+							return false;
+						});
+						look().then(function (now) { if (now) show(now); }).catch(function () {});
+					})();
+				</script>
+			</div>
+        </div>

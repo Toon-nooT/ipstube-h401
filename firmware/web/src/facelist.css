@@ -1,0 +1,210 @@
+/* The Clock Faces page's list, see facelist.js: a picture, the name and size beside it, and at the right the colour
+   button above the delete button */
+#face_files > li > a:first-child {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 66px;
+	margin-right: 0 !important;
+	padding: 8px 62px 8px 10px;
+	white-space: normal;
+}
+
+#face_files .face-text {
+	order: 2;
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+#face_files .face-name {
+	display: block;
+	overflow-wrap: anywhere;
+	line-height: 1.25;
+}
+
+#face_files .face-size {
+	display: block;
+	margin-top: 3px;
+	color: var(--muted);
+	font-size: .82em;
+	font-weight: 400;
+}
+
+#face_files .face-size:empty {
+	display: none;
+}
+
+/* Whether it takes turns: a box with a tick, and what it's for */
+#face_files .face-rotation {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	margin: 3px 0 0 -6px;
+	padding: 4px 6px;
+	border-radius: 6px;
+	font-size: .82em;
+	font-weight: 400;
+	cursor: pointer;
+	pointer-events: auto;	/* Also in the row of the face in use, which can't be clicked itself */
+}
+
+#face_files .face-rotation::before {
+	content: "";
+	flex: none;
+	box-sizing: border-box;
+	width: 17px;
+	height: 17px;
+	border: 2px solid currentColor;
+	border-radius: 4px;
+	opacity: .7;
+}
+
+#face_files .face-rotation[aria-checked="true"]::before {
+	border: 0;
+	opacity: 1;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat, var(--accent-fill);
+}
+
+#face_files .face-rotation:hover {
+	background: var(--hover);
+}
+
+#face_files .face-rotation:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -1px;
+}
+
+/* Room for it from the start, so the names don't move when it's there */
+#face_files .face-thumb, #face_files .live-thumb {
+	order: 1;
+	flex: none;
+	display: block;
+	box-sizing: border-box;
+	width: 180px;
+	height: 66px;
+	margin: 0;
+	border-radius: 6px;
+	background: #000;
+	object-fit: contain;
+}
+
+@media (max-width: 480px) {
+	#face_files > li > a:first-child {
+		gap: 10px;
+		padding-left: 8px;
+	}
+
+	#face_files .face-thumb, #face_files .live-thumb {
+		width: 42vw;
+		height: auto;
+		aspect-ratio: 180 / 66;
+	}
+}
+
+/* Delete */
+html body .ui-page #face_files > li.ui-li-has-alt > a + a.ui-btn {
+	top: auto;
+	right: 10px;
+	bottom: 8px;
+	width: 36px;
+	height: 30px;
+	background: #8b1a1a !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+}
+
+html body .ui-page #face_files > li.ui-li-has-alt > a + a.ui-btn:hover {
+	background: #b32424 !important;
+}
+
+html body #face_files > li > a + a.ui-icon-trash::after {
+	filter: none !important;
+	opacity: 1 !important;
+}
+
+/* The part of a set: "Your clock faces" and "Live faces" */
+#face_files .face-part {
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+#face_files .face-part button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 12px 14px;
+	border: 0;
+	border-top: 1px solid var(--line);
+	background: var(--field);
+	color: var(--text);
+	font: inherit;
+	font-weight: 650;
+	text-align: left;
+	cursor: pointer;
+}
+
+#face_files .face-part:first-child button {
+	border-top: 0;
+}
+
+#face_files .face-part button:hover {
+	background: var(--hover);
+}
+
+#face_files .face-part button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+
+#face_files .face-part small {
+	padding: 1px 9px;
+	border-radius: 10px;
+	background: var(--track);
+	font-size: .8em;
+}
+
+/* An arrow: down when it's open */
+#face_files .face-part button::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	margin: 0 4px 0 auto;
+	border: solid var(--muted);
+	border-width: 0 2px 2px 0;
+	transform: translateY(-2px) rotate(45deg);
+	transition: transform .15s;
+}
+
+#face_files .face-part button[aria-expanded="false"]::after {
+	transform: rotate(-45deg);
+}
+
+#face_files > li.face-closed {
+	display: none;
+}
+
+/* Uploading, and a few settings */
+html body #upload_card, html body #quick_settings {
+	margin: 0 0 16px;
+}
+
+#upload_card .upload-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+#upload_card .upload-buttons .ui-btn {
+	flex: 1 1 200px;
+	margin: 6px 0;
+}
+
+html body .ui-page #upload_card #face_browser_button.ui-btn {
+	background: var(--accent-fill) !important;
+	border-color: transparent !important;
+	color: var(--on-accent) !important;
+}

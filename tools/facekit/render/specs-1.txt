@@ -1,0 +1,241 @@
+# Horror
+bone_yard | bones | - | oldbone | bg=graveyard light=horror
+fresh_bones | bones | - | bone | bg=wine light=moody
+blood_drip | melt | rubikwetpaint | blood | bg=darktile light=moody exposure=0.5
+black_ichor | melt | nosifer | onyx | bg=velvet light=horror h=1.7
+eyeball_heap | pile | Anton | flesh | fill=x:eye size=0.17 lie=1 bg=black light=moody
+skull_heap | pile | Anton | - | fill=x:skull:bone|oldbone size=0.2 bg=graveyard light=horror
+carved_pumpkin | cutout | creepster | pumpkin | top=glow_yellow light=moody deep=0.5 exposure=-0.9
+flesh_wound | cutout | frijole | zombie | top=blood fill=x:tooth:bone size=0.12 light=toxic deep=0.2
+zombie_flesh | rough | butcherman | zombie | bg=graveyard light=toxic noise=0.05
+tooth_row | chain | - | - | fill=x:tooth:bone size=0.2 gap=0.72 bg=wine light=moody
+coffin_nails | solid | newrocker | silver | bg=darkwood light=candle
+spider_nest | solid | mysteryquest | web | bg=black light=moon soft=8 props=e:spider
+witch_brew | melt | griffy | slime | bg=black light=toxic
+possessed_fur | fur | galindo | rust | hair=0.11 bg=black light=horror props=x:eye
+centipede | tube | - | lacquer | size=0.085 ribs=1.3 eyes=1 bg=darkmoss light=toxic
+grave_dirt | relief | creepster | graveyard | rise=0.22 light=moon top=moss props=k:gravestone
+crypt_stone | stand | unifrakturcook | darkstone | bg=graveyard light=moon soft=4 exposure=0.6
+candle_wax | melt | jollylodger | cream | bg=black light=candle
+
+# Feasts and special days
+halloween_sweets | pile | chango | - | fill=x:bean:plastic_orange|plastic_purple|plastic_black,k:pumpkin_orange_small,x:ball:plastic_green size=0.16 bg=plum light=party
+pumpkin_patch | chain | - | - | fill=k:pumpkin_orange_jackolantern,k:pumpkin_yellow_small,k:pumpkin_orange_small size=0.27 gap=0.75 bg=soil light=candle
+diwali_lamps | chain | - | - | fill=e:diya_lamp,x:flower:plastic_pink size=0.24 gap=0.8 bg=plum light=candle
+marigold_garland | chain | - | - | fill=x:flower:plastic_orange|plastic_yellow size=0.2 gap=0.55 bg=wine light=candle
+easter_basket | pile | rubikbubbles | - | fill=x:bean:mint|pinkicing|plastic_yellow|jellyblue,e:hatching_chick size=0.18 bg=darkmoss light=soft
+chocolate_bunny | iced | modak | milkchoc | top=whitechoc bg=cocoa light=soft fill=x:ball:milkchoc|chocolate size=0.055
+shamrock_moss | fur | uncialantiqua | moss | hair=0.06 bg=soil light=dawn
+leprechaun_gold | cutout | uncialantiqua | oak | fill=x:coin:gold|oldgold size=0.16 top=cocoa light=candle props=e:shamrock:plastic_green
+pride_layers | layers | Bungee | plastic_red|plastic_orange|plastic_yellow|plastic_green|plastic_blue|plastic_purple | n=6 slip=0 inset=0.019 sheet=0.05 bg=black light=party
+pride_fur | fur | chango | rainbow | hair=0.09 bg=black light=studio
+lunar_dragon | tube | - | dragon | size=0.12 eyes=1 taper=0.5 bg=wine light=candle
+red_envelopes | pile | blackhansans | lacquer | fill=e:red_envelope,x:coin:gold size=0.19 bg=black light=candle
+ramadan_brass | solid | uncialantiqua | oldgold | bg=teal light=candle
+hanukkah_gelt | pile | Anton | - | fill=x:coin:gold|foilblue|silver size=0.15 bg=navy light=candle
+harvest_table | pile | bevan | - | fill=p:food_apple_01,k:pumpkin_orange_small,x:leaf:pumpkin|copper|gold size=0.2 bg=darkwood light=candle
+for_mum_roses | chain | - | moss | fill=x:flower:ruby|plastic_pink|velvet size=0.2 gap=0.62 bg=plum light=soft
+for_dad_tools | solid | holtwoodonesc | steel | bg=darkwood light=studio props=p:pipe_wrench
+day_of_dead | pile | ribeyemarrow | - | fill=x:skull:porcelain|plastic_pink|plastic_teal,x:flower:plastic_orange size=0.21 bg=plum light=party
+baby_blocks | blocks | fredoka | - | fill=x:box:mint|pinkicing|cream|jellyblue size=0.12 bg=navy light=soft
+valentine_box | cutout | lobster | foilred | fill=x:heart:milkchoc|chocolate|whitechoc|ruby size=0.17 top=velvet light=soft
+
+# Christmas and winter
+xmas_heap | pile | TitanOne | - | fill=e:wrapped_gift,x:ball:foilred|gold|foilgreen,x:star:gold,e:candy size=0.2 bg=pine light=candle
+stocking_line | chain | - | leather | fill=e:socks:plastic_red,e:socks,x:star:gold size=0.25 gap=0.6 bg=darkwood light=candle
+bauble_string | chain | - | gold | fill=x:ball:foilred|gold|foilgreen|foilblue|silver size=0.2 gap=0.86 bg=pine light=candle
+candy_twist | rope | - | plastic_red|plastic_white | strands=2 size=0.06 turn=15 bg=pine light=soft
+greencane | rope | - | plastic_green|plastic_white|plastic_red | strands=3 size=0.055 bg=black light=candle
+gingerbread_house | iced | gorditas | gingerbread | top=cream fill=x:ball:plastic_red|plastic_green|plastic_yellow size=0.055 bg=pine light=candle
+snow_covered | layers | TitanOne | walnut|walnut|walnut|snow | n=4 sheet=0.07 slip=0.02 bg=navy light=moon
+ice_palace | shards | bowlbyone | ice | bg=navy light=moon env=2.4 exposure=0.5
+snow_fort | relief | rammettoone | snow | rise=0.3 light=moon exposure=-1.3 props=e:snowman
+reindeer_fur | fur | londrinasolid | walnut | hair=0.06 bg=snow light=dawn
+sleigh_bells | pile | bevan | velvet | fill=x:ball:gold|silver|oldgold size=0.13 bg=pine light=candle
+fir_wreath | fur | Anton | moss | hair=0.13 hairs=30000 bg=wine light=candle
+frozen_berries | cutout | chelaone | ice | fill=x:ball:ruby|plastic_red size=0.1 top=navy light=moon env=1.8
+mulled_wine | pile | bowlbyone | - | fill=e:tangerine,x:star:walnut,x:log:bark size=0.2 bg=darkwood light=candle
+penguin_ice | solid | baloo2 | ice | bg=deepsea light=moon env=2 soft=10
+
+# Winter festivities
+advent_candles | chain | - | oldgold | fill=x:candle:plastic_red|cream size=0.26 gap=0.62 bg=pine light=candle thick=0.05
+fireworks_foil | puffy | chango | holo | bg=night light=party
+midnight_gold | solid | limelight | gold | bg=mirror light=studio
+sugar_crystal | shards | lemon | clearglass | bg=plum light=party env=1.6 cuts=6
+polar_fur | fur | rubikbubbles | snow | hair=0.1 bg=navy light=moon
+
+# Animals
+tiger_fur | fur | chango | tiger | hair=0.08 bg=plum light=studio
+black_cat_fur | fur | galindo | coal | hair=0.07 bg=wine light=moon exposure=0.5
+cat_treats | iced | sniglet | cookie | top=mint fill=e:fish,e:paw_prints:plastic_pink size=0.11 gap=1.2 bg=plum light=soft props=e:cat
+cow_hide | fur | rye | cow | hair=0.035 hairs=30000 bg=grassgreen light=sun
+leopard_plush | fur | shrikhand | leopard | hair=0.045 hairs=30000 bg=black light=studio
+zebra_gloss | puffy | Bungee | zebra | bg=wine light=studio
+snake_coil | tube | - | snake | size=0.1 taper=0.75 head=1.25 eyes=1 bg=darkmoss light=dawn
+octopus_arm | tube | - | coral | size=0.13 taper=0.8 suckers=pearl bg=deepsea light=moody
+fish_scales | puffy | baloo2 | fishscale | bg=deepsea light=moody
+bee_comb | blocks | Anton | - | fill=x:nut:honey|amber|gold size=0.125 hex=1 bg=cocoa light=candle steps=0.4
+ladybird_shell | puffy | modak | dots | bg=moss light=sun
+flamingo_down | fur | pacifico | coral | hair=0.09 bg=teal light=soft
+duck_parade | chain | - | - | fill=p:rubber_duck_toy size=0.24 gap=0.82 bg=navy light=soft
+dog_bones | chain | - | - | fill=x:bone:cream|cookie size=0.26 follow=1 gap=0.95 bg=grassgreen light=sun props=e:dog
+crocodile_skin | solid | passionone | snake | bg=soil light=dawn soft=6
+elephant_carving | solid | rozhaone | oldbone | bg=velvet light=candle
+
+# Food
+doughnut_glaze | iced | modak | cookie | top=pinkicing bg=cocoa light=soft
+burger_stack | layers | paytoneone | bread|plastic_green|plastic_red|cheese|chocolate|bread | n=6 sheet=0.07 slip=0.04 bg=wine light=soft
+swiss_cheese | solid | LilitaOne | cheese | bg=darkwood light=soft soft=5 props=e:mouse
+sushi_board | chain | - | - | fill=e:sushi,e:rice_ball,e:fried_shrimp size=0.24 gap=0.88 bg=slate light=soft
+candy_bowl | pile | chango | - | fill=x:bean:plastic_red|plastic_yellow|plastic_green|plastic_blue|plastic_orange|plastic_purple size=0.12 bg=black light=studio
+jelly_red | puffy | baloo2 | jellyred | bg=cream_bg light=studio env=1.2
+jelly_green | puffy | rubikpuddles | jellygreen | bg=black light=toxic env=2
+melting_choc | melt | sonsieone | milkchoc | bg=wine light=soft
+honey_drip | melt | chonburi | honey | bg=cocoa light=candle env=2 props=e:honeybee
+fruit_market | pile | Anton | - | fill=p:food_apple_01,p:lemon,p:food_kiwi_01,p:food_lime_01,p:food_pomegranate_01 size=0.2 bg=darkwood light=soft
+coffee_beans | pile | bowlbyone | - | fill=x:bean:chocolate|walnut|milkchoc size=0.085 bg=cream_bg light=soft
+sprinkle_cake | iced | sniglet | cake | top=cream size=0.045 bg=plum light=party
+pizza_night | iced | paytoneone | bread | top=cheese fill=x:coin:lacquer,x:ring:plastic_black,x:leaf:plastic_green size=0.11 gap=1.15 bg=darkwood light=soft
+watermelon_rind | layers | TitanOne | melonskin|whitechoc|plastic_red | n=3 sheet=0.09 slip=0.0 bg=teal light=sun
+bread_oven | rough | bevan | bread | bg=darkwood light=candle noise=0.035
+vegetable_patch | pile | Anton | soil | fill=k:food_ingredient_carrot,k:food_ingredient_tomato,k:food_ingredient_onion,k:food_ingredient_lettuce size=0.2 bg=soil light=sun
+ice_cream_drip | melt | baloo2 | mint | bg=wine light=soft
+wasabi_salmon | layers | blackhansans | snow|snow|coral | n=3 sheet=0.09 slip=0.02 bg=black light=soft
+
+# Materials
+black_obsidian | rough | cinzeldecorative | obsidian | bg=wine light=moody env=1.2
+lava_crust | rough | passionone | lava | bg=coal light=moody noise=0.03
+ember_coal | pile | Anton | glow_orange | fill=x:box:coal|ember,x:nut:coal size=0.12 lie=0 bg=black light=glow exposure=0.8
+black_marble | solid | playfairdisplay | blackmarble | bg=black light=studio bevel=0.02
+white_marble | solid | abrilfatface | marble | bg=onyx light=studio
+green_marble | solid | cinzeldecorative | greenmarble | bg=black light=candle
+rusted_plate | solid | wallpoet | rust | bg=charcoal light=studio
+verdigris_bronze | rough | passionone | verdigris | bg=darkstone light=studio noise=0.02
+chrome_liquid | puffy | rubikpuddles | chrome | bg=black light=party env=1.6
+black_chrome | puffy | michroma | blackchrome | bg=black light=party env=1.8
+rose_gold | solid | poiretone | rosegold | bg=plum light=studio
+holo_foil | puffy | rubikbubbles | holo | bg=black light=party env=1.2
+opal_stone | puffy | modernantiqua | opal | bg=black light=studio env=0.8
+amber_resin | puffy | pacifico | amber | bg=cocoa light=candle env=2 props=e:ant
+ruby_cut | shards | rubikgemstones | ruby | bg=black light=studio env=2.2 gap=0.02
+sapphire_cut | shards | rubikgemstones | sapphire | bg=black light=moon env=2.4 gap=0.02
+porcelain_white | puffy | shrikhand | porcelain | bg=navy light=soft
+celadon_glaze | puffy | chonburi | celadon | bg=black light=soft
+red_lacquer | solid | blackhansans | lacquer | bg=blacklacquer light=studio bevel=0.05
+carbon_weave | solid | fasterone | carbon | bg=charcoal light=moody env=1.2
+terrazzo_slab | solid | rubikmonoone | terrazzo | bg=charcoal light=soft
+velvet_plush | puffy | limelight | velvet | bg=black light=moody exposure=0.5
+black_leather | puffy | londrinasolid | blackleather | bg=wine light=studio env=1
+concrete_cast | solid | rubikmonoone | concrete | bg=charcoal light=sun bevel=0.012
+
+# Nature
+moss_stone | fur | passionone | moss | hair=0.045 bg=darkstone light=dawn
+autumn_leaves | pile | rammettoone | - | fill=x:leaf:pumpkin|gold|copper|rust,e:maple_leaf size=0.2 bg=soil light=candle
+crystal_cave | pile | Anton | - | fill=x:crystal:amethyst|sapphire|opal size=0.26 lie=1 bg=black light=party env=2
+coral_garden | rough | rubikmicrobe | coral | bg=deepsea light=moody noise=0.05
+sand_castle | relief | rubikdirt | sand | rise=0.24 light=sun props=e:crab
+flower_field | chain | - | moss | fill=x:flower:plastic_purple|plastic_pink|plastic_white|plastic_blue size=0.19 gap=0.55 bg=darkmoss light=dawn
+bark_carving | cutout | tradewinds | bark | top=birch light=dawn deep=0.12
+driftwood_shore | solid | knewave | driftwood | bg=sand light=dawn soft=4
+cactus_spines | fur | rye | moss | hair=0.09 hairs=6000 hair_wide=0.004 bg=sand light=sun
+river_stones | pile | Anton | - | fill=x:bean:slate|granite|concrete|onyx size=0.17 bg=deepsea light=moon
+fern_forest | chain | - | bark | fill=x:leaf:moss|plastic_green|emerald size=0.24 gap=0.35 bg=soil light=dawn thick=0.03
+mushroom_ring | chain | - | moss | fill=e:mushroom,e:brown_mushroom size=0.22 gap=0.8 bg=darkmoss light=toxic
+
+# Space
+moon_craters | rough | orbitron | moon | bg=black light=sun noise=0.02 exposure=0.4 props=e:rocket
+mars_dune | relief | audiowide | mars | rise=0.22 light=dawn
+galaxy_glass | puffy | zendots | galaxy | bg=black light=party
+space_base | stand | michroma | plastic_white | bg=mars wall=night light=sun props=k:lander_A
+alien_slime | melt | rubikmicrobe | slime | bg=plum light=toxic env=2
+meteor_rock | pile | Anton | glow_orange | fill=p:moon_rock_01,p:moon_rock_03 size=0.2 lie=0 bg=black light=dawn
+planet_beads | chain | - | silver | fill=x:ball:mars|sapphire|moon|jade|amber|galaxy,e:ringed_planet size=0.21 gap=0.9 bg=night light=studio
+satellite_gold | shards | quantico | foilred | bg=black light=studio cuts=6 gap=0.02 env=1.2
+
+# Nerd things
+toy_bricks | blocks | Anton | - | fill=x:stud:plastic_red|plastic_blue|plastic_yellow|plastic_green|plastic_white size=0.125 steps=0.9 bg=charcoal light=studio
+grey_bricks | blocks | Anton | - | fill=x:stud:plastic_black|gunmetal|concrete size=0.105 steps=1.4 bg=hazard light=studio
+cable_mess | rope | - | plastic_red|plastic_blue|plastic_yellow|plastic_black | strands=4 size=0.045 turn=9 bg=charcoal light=studio
+gear_train | chain | - | - | fill=x:gear:gold|steel|copper size=0.27 gap=0.72 bg=blacklacquer light=studio
+nuts_and_bolts | pile | wallpoet | - | fill=x:nut:steel|gold|gunmetal size=0.13 bg=charcoal light=studio
+glow_reactor | cutout | quantico | gunmetal | top=glow_cyan light=moody deep=0.4
+server_blue | blocks | pressstart2p | - | fill=x:box:glow_blue|plastic_black|glow_cyan|plastic_black size=0.09 bg=black light=glow exposure=0.5
+gold_circuit | cutout | orbitron | plastic_green | top=gold light=studio deep=0.12
+
+# Role playing
+dice_hoard | pile | bowlbyone | - | fill=x:die:ruby|sapphire|amethyst|emerald|plastic_black size=0.19 lie=1 bg=darkwood light=candle env=1.2
+dragon_hide | puffy | newrocker | dragon | bg=coal light=candle
+dungeon_stone | stand | unifrakturcook | darkstone | bg=darkstone light=candle exposure=0.7
+treasure_pit | cutout | uncialantiqua | darkstone | fill=x:coin:gold,x:gem:ruby|emerald|sapphire size=0.15 top=gold light=candle
+sword_steel | solid | metalmania | steel | bg=velvet light=moody
+rune_crystal | shards | metamorphous | amethyst | bg=darkstone light=toxic env=2.2
+potion_glow | melt | griffy | poison | bg=darkwood light=toxic
+
+# Children
+toy_chest | pile | chango | - | fill=e:teddy_bear,x:ball:plastic_red|plastic_yellow,p:rubber_duck_toy,x:box:plastic_blue|plastic_green size=0.21 bg=navy light=soft
+building_blocks | blocks | fredoka | - | fill=x:box:plastic_red|plastic_yellow|plastic_blue|plastic_green size=0.17 bg=cream_bg light=soft
+unicorn_fur | fur | bubblegumsans | pastelbow | hair=0.1 bg=plum light=party props=e:unicorn
+balloon_dog | puffy | rubikbubbles | foilpink | bg=navy light=party env=1.2
+monster_fuzz | fur | rubikbubbles | slime | hair=0.12 bg=plum light=toxic
+pirate_wood | solid | pirataone | walnut | bg=deepsea light=candle props=p:treasure_chest
+castle_stone | stand | uncialantiqua | sandstone | bg=grassgreen wall=night light=dawn props=k:banner_red
+bath_foam | pile | baloo2 | - | fill=x:ball:clearglass|pearl|snow size=0.15 bg=teal light=soft env=1 props=p:rubber_duck_toy
+
+# Music scenes
+vinyl_stack | layers | shrikhand | plastic_black|plastic_black|plastic_red | n=9 sheet=0.03 slip=0.03 bg=wine light=party
+brass_band | tube | - | gold | size=0.09 bg=velvet light=studio joints=oldgold
+heavy_metal | solid | metalmania | blackchrome | bg=coal light=horror env=1.4
+disco_mirror | blocks | monoton | - | fill=x:box:chrome|silver|foilpink size=0.07 steps=0.2 bg=plum light=party
+guitar_wood | solid | sancreek | walnut | bg=black light=candle bevel=0.05 props=p:Ukulele_01
+punk_studs | puffy | rubikdirt | blackleather | bg=wine light=studio env=0.8 props=e:safety_pin:steel
+
+# Sport
+football_turf | relief | bebasneue | grassgreen | top=snow rise=0.05 noise=0.01 light=sun
+baseball_leather | puffy | sancreek | porcelain | bg=grassgreen light=sun
+golden_trophy | stand | racingsansone | gold | bg=mirror wall=wine light=studio props=e:trophy
+race_tarmac | solid | fasterone | asphalt | bg=hazard light=sun
+ball_pit | pile | Anton | - | fill=e:basketball,e:tennis,e:soccer_ball,p:baseball_01,e:volleyball size=0.2 bg=charcoal light=studio
+ice_hockey_rink | solid | squadaone | ice | bg=navy light=moon env=2
+
+# Travel
+suitcase_leather | puffy | bevan | leather | bg=darkwood light=candle
+harbour_rope | rope | - | birch|cream|birch | strands=3 size=0.06 turn=20 bg=deepsea light=dawn props=e:anchor:iron
+road_trip | tube | - | asphalt | size=0.1 bg=sand light=sun fill=k:car_sedan,k:car_taxi,k:car_hatchback itemsize=0.17 gap=2.2
+steam_pipes | tube | - | copper | size=0.085 joints=gold bg=charcoal light=candle
+paper_boats | solid | tradewinds | plastic_white | bg=deepsea light=dawn props=p:dutch_ship_medium
+
+# Civilisations
+aztec_gold | rough | blackhansans | oldgold | bg=darkstone light=candle noise=0.02
+roman_marble | stand | cinzeldecorative | marble | bg=marble wall=wine light=dawn props=p:marble_bust_01
+egypt_lapis | solid | passionone | gold | bg=sapphire light=candle
+viking_iron | rough | metamorphous | iron | bg=darkwood light=moody noise=0.03 exposure=0.5
+jade_seal | puffy | chonburi | jade | bg=lacquer light=studio
+greek_clay | solid | passionone | terracotta | bg=black light=candle props=e:amphora:terracotta
+
+# Countries
+dutch_delft | puffy | shrikhand | delft | bg=navy light=soft
+tartan_wool | puffy | rozhaone | tartan | bg=darkmoss light=candle
+japan_lacquer | solid | blackhansans | blacklacquer | bg=lacquer light=studio
+mexico_party | puffy | ribeyemarrow | confetti | bg=wine light=party
+belgian_choc | pile | bowlbyone | - | fill=x:heart:chocolate|milkchoc|whitechoc,x:box:milkchoc|chocolate,x:ball:chocolate|whitechoc size=0.16 bg=velvet light=candle
+swiss_alarm | solid | bebasneue | plastic_red | bg=snow light=soft props=p:alarm_clock_01
+
+# Everyday life
+toolbox_steel | pile | squadaone | - | fill=p:screwdriver,x:nut:steel|gold,p:adjustable_wrench size=0.2 bg=plastic_red light=studio
+office_clips | rope | - | steel|steel | strands=2 size=0.05 turn=11 bg=charcoal light=studio
+garden_pots | chain | - | - | fill=e:potted_plant,p:potted_plant_01 size=0.27 gap=0.82 bg=darkwood light=dawn
+bathroom_tiles | blocks | Anton | - | fill=x:box:porcelain|aqua|jade size=0.09 steps=0.1 bg=darktile light=soft
+light_bulbs | chain | - | gunmetal | fill=x:bulb:glow_yellow|glow_white size=0.2 gap=0.85 bg=black light=glow exposure=0.6
+
+# Popular culture
+casino_chips | pile | rozhaone | velvet | fill=x:coin:plastic_red|plastic_black|plastic_blue|gold,x:die:plastic_white|plastic_red size=0.17 bg=grassgreen light=candle
+popcorn_bowl | pile | bangers | - | fill=e:popcorn,x:ball:cream|cheese|whitechoc size=0.13 bg=wine light=soft
+graffiti_drip | melt | rubikwetpaint | plastic_pink | bg=darkbrick light=party
+arcade_glow | cutout | pressstart2p | plastic_black | top=glow_pink light=party deep=0.3
+
+# Eras
+steampunk_brass | solid | ewert | oldgold | bg=blacklacquer light=candle
+art_deco_gold | layers | limelight | gold|onyx | n=6 sheet=0.05 slip=0 inset=0.017 bg=onyx light=studio
+sixties_flower | puffy | chango | plastic_orange | bg=mustard light=sun
+cyber_glass | puffy | audiowide | clearglass | bg=black light=party env=2.2
+western_wood | solid | ewert | oak | bg=sand light=dawn

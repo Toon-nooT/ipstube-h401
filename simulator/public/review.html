@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review clock faces</title>
+<style>
+	:root { color-scheme: dark; --keep: #4cc27a; --reject: #ff6259; --line: #333a42; --dim: #9aa4ae; }
+	* { box-sizing: border-box; }
+	[hidden] { display: none !important; }
+	body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #111417; color: #e8ecef; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; }
+	header, footer { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 14px; background: #1a1e23; }
+	header { border-bottom: 1px solid var(--line); }
+	footer { border-top: 1px solid var(--line); color: var(--dim); }
+	.grow { flex: 1; }
+	button, select, input { font: inherit; color: inherit; background: #262c33; border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; }
+	button { cursor: pointer; }
+	button:hover { background: #323a43; }
+	button:disabled { opacity: .4; cursor: default; }
+	:focus-visible { outline: 2px solid #6db3ff; outline-offset: 1px; }
+	kbd { font: 12px/1 Consolas, monospace; border: 1px solid #4b545e; border-radius: 4px; padding: 2px 5px; margin-right: 4px; color: #cfd6dc; }
+	.keep { border-color: var(--keep); } .reject { border-color: var(--reject); }
+	main { flex: 1; min-height: 0; overflow: auto; }
+	#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); gap: 10px; padding: 12px; }
+	.tile { border: 2px solid var(--line); border-radius: 8px; padding: 5px; background: #000; cursor: pointer; position: relative; }
+	.tile .ten { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; min-height: 140px; }
+	.tile img { width: 100%; aspect-ratio: 135 / 240; object-fit: contain; display: block; }
+	.tile .name { font-size: 12px; color: var(--dim); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tile[data-verdict=keep] { border-color: var(--keep); }
+	.tile[data-verdict=reject] { border-color: var(--reject); }
+	.tile[data-verdict=reject] .ten { opacity: .25; }
+	.tile[data-verdict=keep] .name::before { content: "✓ "; color: var(--keep); }
+	.tile[data-verdict=reject] .name::before { content: "✕ rejected  "; color: var(--reject); }
+	.tile.at { box-shadow: 0 0 0 3px #6db3ff; }
+	#one { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 12px; }
+	#tubes { display: flex; gap: 1.2vw; justify-content: center; width: 100%; }
+	#tubes canvas { width: min(14.5vw, 29vh); background: #000; border-radius: 4px; }
+	#tubes.real { gap: 22px; } #tubes.real canvas { width: 56px; }
+	#strip { display: flex; gap: 6px; min-height: 107px; }
+	#strip img { height: 107px; background: #000; }
+	#title { font-size: 20px; } #title small { color: var(--dim); font-size: 14px; }
+	#title[data-verdict=keep]::before { content: "✓ kept  "; color: var(--keep); }
+	#title[data-verdict=reject]::before { content: "✕ rejected  "; color: var(--reject); }
+	#none { padding: 60px; text-align: center; color: var(--dim); }
+	#error { color: var(--reject); }
+	body.screen { background: #000; } body.screen header, body.screen footer, body.screen #strip, body.screen #title { display: none; }
+	body.screen #tubes canvas { width: min(15.6vw, 54vh); }
+	body.screen #tubes.real canvas { width: 56px; }
+</style>
+</head>
+<body>
+<header>
+	<select id="which" aria-label="Which faces"><option value="new">Not reviewed yet</option><option value="reject">Rejected</option><option value="keep">Kept</option><option value="all">All</option></select>
+	<select id="category" aria-label="Category"><option value="">All categories</option></select>
+	<input id="search" type="search" placeholder="Name or tag" aria-label="Name or tag" size="14">
+	<span id="count"></span><span id="error" role="alert"></span>
+	<span class="grow"></span>
+	<button id="view"></button>
+	<button id="screen" title="A window with only the six displays, to put on another screen">Second screen</button>
+	<button id="undo">Undo last removal</button>
+	<button id="remove" class="reject"></button>
+</header>
+<main>
+	<div id="grid"></div>
+	<div id="one" hidden><div id="title"></div><div id="tubes"></div><div id="strip"></div></div>
+	<div id="none" hidden>Nothing here. Choose something else at the top left.</div>
+</main>
+<footer id="keys"></footer>
+<script src="/facepack.js"></script>
+<script type="module" src="/review.js"></script>
+</body>
+</html>

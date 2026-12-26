@@ -1,0 +1,277 @@
+<div data-role="page" id="Clock">
+	<link rel="stylesheet" href="/theme.css">
+	<script src="/theme.js"></script>
+	<link rel="stylesheet" href="/secrets.css">
+	<script src="/secrets.js"></script>
+	<script src="/element-change-throttle.js"></script>
+	<script>
+		// The clock says which face comes, and shows it within a second
+		function nextFace(button) {
+			$(button).button('disable');
+			$('#face_next_name').text('');
+			fetch('/api/faces/next', { method: 'POST' }).then(function (r) { return r.json(); }).then(function (json) {
+				$('#face_next_name').text(json.showing || json.error);
+			}).catch(function () {
+				$('#face_next_name').text('The clock does not answer.');
+			}).then(function () { $(button).button('enable'); });
+		}
+	</script>
+	<div data-role="header" data-position="fixed">
+		<h1>Clock</h1>
+		<a href="#mainMenu" data-rel="main-menu-panel"
+			class="ui-btn ui-btn-left ui-btn-icon-notext ui-icon-bars ui-corner-all"></a>
+		<a href="https://github.com/Toon-nooT/ipstube-h401/blob/main/firmware/docs/user-guide.md#clock" target="_blank" title="Help" class="ui-btn ui-btn-right ui-btn-icon-notext ui-icon-info ui-corner-all"></a>
+		<a href="#" onclick="toggleTheme();return false;" title="Theme: light, dark, or follow system" class="ui-btn ui-btn-right ui-btn-icon-notext ui-icon-theme ui-corner-all"></a>
+	</div>
+	<div data-role="content">
+		<form action="/set_clock" method="POST" id="clock_form">
+			<div class="dispInlineLabel">
+				<label for="display_type">Display</label>
+			</div>
+			<div class="dispInline">
+				<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="display_type">
+					<input onchange="elementChange(this);setVisibility('time_container', this, ['0']);setVisibility('date_container', this, ['1']);" type="radio" name="time_or_date" id="display_time" value="0">
+					<label for="display_time">Time</label>
+					<input onchange="elementChange(this);setVisibility('time_container', this, ['0']);setVisibility('date_container', this, ['1']);" type="radio" name="time_or_date" id="display_date" value="1">
+					<label for="display_date">Date</label>
+					<input onchange="elementChange(this);setVisibility('time_container', this, ['0']);setVisibility('date_container', this, ['1']);" type="radio" name="time_or_date" id="display_weather" value="2">
+					<label for="display_weather">Weather</label>
+					<input onchange="elementChange(this);setVisibility('time_container', this, ['0']);setVisibility('date_container', this, ['1']);" type="radio" name="time_or_date" id="display_slides" value="3">
+					<label for="display_slides">Slide Show</label>
+				</fieldset>
+			</div>
+			<div class="clearFloats"></div>
+			<label for="display_cycle">Cycle Time, Date, Weather <span class="unit">(seconds each, 0 = off)</span></label>
+			<input onchange="throttleElementChange(this, 100)" type="range" data-highlight="true" name="display_cycle" id="display_cycle" min="0" max="240" value="0">
+			<div id="face_cycle_container" style="display: none;">
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+					<label for="face_cycle_group">Rotate Clock Faces</label>
+				</div>
+				<div class="dispInline">
+					<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="face_cycle_group">
+						<input onchange="elementChange(this);setVisibility('face_cycle_options', this, ['15','60','360','1440']);" type="radio" name="face_cycle" id="face_cycle_0" value="0">
+						<label for="face_cycle_0">Off</label>
+						<input onchange="elementChange(this);setVisibility('face_cycle_options', this, ['15','60','360','1440']);" type="radio" name="face_cycle" id="face_cycle_15" value="15">
+						<label for="face_cycle_15">15 min</label>
+						<input onchange="elementChange(this);setVisibility('face_cycle_options', this, ['15','60','360','1440']);" type="radio" name="face_cycle" id="face_cycle_60" value="60">
+						<label for="face_cycle_60">1 h</label>
+						<input onchange="elementChange(this);setVisibility('face_cycle_options', this, ['15','60','360','1440']);" type="radio" name="face_cycle" id="face_cycle_360" value="360">
+						<label for="face_cycle_360">6 h</label>
+						<input onchange="elementChange(this);setVisibility('face_cycle_options', this, ['15','60','360','1440']);" type="radio" name="face_cycle" id="face_cycle_1440" value="1440">
+						<label for="face_cycle_1440">24 h</label>
+					</fieldset>
+				</div>
+				<div class="clearFloats"></div>
+				<div id="face_cycle_options" class="sub-options" style="display: none;">
+					<div class="dispInlineLabel">
+						<label for="face_kind_group">Which</label>
+					</div>
+					<div class="dispInline">
+						<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="face_kind_group">
+							<input onchange="elementChange(this)" type="radio" name="face_kind" id="face_kind_0" value="0">
+							<label for="face_kind_0">All</label>
+							<input onchange="elementChange(this)" type="radio" name="face_kind" id="face_kind_1" value="1">
+							<label for="face_kind_1">Pictures</label>
+							<input onchange="elementChange(this)" type="radio" name="face_kind" id="face_kind_2" value="2">
+							<label for="face_kind_2">Live</label>
+						</fieldset>
+					</div>
+					<div class="clearFloats"></div>
+					<div class="dispInlineLabel">
+						<label for="face_order_group">Order</label>
+					</div>
+					<div class="dispInline">
+						<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="face_order_group">
+							<input onchange="elementChange(this)" type="radio" name="face_order" id="face_order_0" value="0">
+							<label for="face_order_0">By name</label>
+							<input onchange="elementChange(this)" type="radio" name="face_order" id="face_order_1" value="1">
+							<label for="face_order_1">Random</label>
+						</fieldset>
+					</div>
+					<div class="clearFloats"></div>
+					<p class="hint"><b>By name</b> goes through them in order. <b>Random</b> takes a picture and a live face in turn, and shows all of each kind
+					once before any comes back.</p>
+					<div class="clearFloats"></div>
+					<div class="dispInlineLabel">
+						<label for="face_next">Skip This One</label>
+					</div>
+					<div class="dispInline">
+						<input type="button" id="face_next" value="Next face" data-inline="true" data-mini="true" onclick="nextFace(this)">
+						<span id="face_next_name" role="status"></span>
+					</div>
+					<div class="clearFloats"></div>
+					<p class="hint"><b>Next face</b> goes on to the next one now. The one after that comes at the usual time. A face you choose yourself also
+					stays until then.</p>
+					<p class="hint">Only faces with a tick at <b>In rotation</b> on the Clock Faces page take turns. New faces have that tick.</p>
+				</div>
+			</div>
+			<div id="time_container" style="display: none;">
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+					<label for="digit_count">Number of Digits</label>
+				</div>
+				<div class="dispInline">
+					<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="digit_count">
+						<input onchange="elementChange(this)" type="radio" name="four_digit_display" id="six_digits" value="0">
+						<label for="six_digits">Six</label>
+						<input onchange="elementChange(this)" type="radio" name="four_digit_display" id="four_digits" value="1">
+						<label for="four_digits">Four AM/PM</label>
+						<input onchange="elementChange(this)" type="radio" name="four_digit_display" id="four_digits_plus_weather" value="2">
+						<label for="four_digits_plus_weather">Four + Weather</label>
+						<input onchange="elementChange(this)" type="radio" name="four_digit_display" id="four_digits_plus_picture" value="3">
+						<label for="four_digits_plus_picture">Four + Picture</label>
+					</fieldset>
+				</div>
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+					<label for="hour_format">12/24 Hour</label>
+				</div>
+				<div class="dispInline">
+					<input onchange="elementChange(this)" type="checkbox"
+						data-role="flipswitch" name="hour_format" id="hour_format"
+						data-on-text="12H" data-off-text="24H"
+						data-wrapper-class="custom-label-flipswitch">
+				</div>
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+						<label for="leading_zero">Leading Zero</label>
+				</div>
+				<div class="dispInline">
+						<input onchange="elementChange(this)" type="checkbox"
+						data-role="flipswitch" name="leading_zero" id="leading_zero"
+						data-on-text="On" data-off-text="Off"
+						data-wrapper-class="custom-label-flipswitch">
+				</div>
+			</div>
+			<div id="date_container" style="display: none;">
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+					<label for="date_format">Date Format</label>
+				</div>
+				<div class="dispInline">
+					<select onchange="elementChange(this)" type="picklist"
+						id="date_format" data-mini="true" data-native-menu="false">
+						<option value="0">DD-MM-YY</option>
+						<option value="1">MM-DD-YY</option>
+						<option value="2">YY-MM-DD</option>
+					</select>
+				</div>
+			</div>
+			<div class="clearFloats"></div>
+			<div class="dispInlineLabel">
+				<label for="on_range">Display On</label>
+			</div>
+			<div class="dispInline">
+				<div id="on_range"></div>
+			</div>
+			<div class="clearFloats"></div>
+			<div class="dispInlineLabel">
+				<label for="off_display_state">Off State</label>
+			</div>
+			<div class="dispInline">
+				<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="off_display_state">
+					<input onchange="elementChange(this)" type="radio" name="dimming" id="off_state_off" value="0">
+					<label for="off_state_off">Blank</label>
+					<input onchange="elementChange(this)" type="radio" name="dimming" id="off_state_dim" value="1">
+					<label for="off_state_dim">Dim</label>
+					<input onchange="elementChange(this)" type="radio" name="dimming" id="off_state_matrix" value="2">
+					<label for="off_state_matrix">Matrix</label>
+				</fieldset>
+			</div>
+			<div data-role="fieldcontain">
+				<label for="brightness_config">Brightness</label>
+				<input onchange="throttleElementChange(this, 100)" type="range" data-highlight="true" name="brightness_config" id="brightness_config" min="10" max="255" value="255">
+			</div>
+			<div id="image_fade_container" style="display: none;">
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+					<label for="image_fade_group">Fade</label>
+				</div>
+				<div class="dispInline">
+					<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="image_fade_group">
+						<input onchange="elementChange(this)" type="radio" name="image_fade" id="image_fade_0" value="0">
+						<label for="image_fade_0">Off</label>
+						<input onchange="elementChange(this)" type="radio" name="image_fade" id="image_fade_1" value="1">
+						<label for="image_fade_1">Quick</label>
+						<input onchange="elementChange(this)" type="radio" name="image_fade" id="image_fade_3" value="3">
+						<label for="image_fade_3">Slow</label>
+					</fieldset>
+				</div>
+				<div class="clearFloats"></div>
+				<p class="hint">Fades through black when all displays change: another display mode, clock face, weather icons
+				or slide set. Quick takes 0.2 seconds, Slow 0.6. Not when a single digit changes.</p>
+			</div>
+			<!-- Only on clocks with one button: shown when the firmware sends button_click -->
+			<div id="button_click_container" style="display: none;">
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+					<label for="button_click_group">Button Click</label>
+				</div>
+				<div class="dispInline">
+					<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="button_click_group">
+						<input onchange="elementChange(this)" type="radio" name="button_click" id="button_click_0" value="0">
+						<label for="button_click_0">Display</label>
+						<input onchange="elementChange(this)" type="radio" name="button_click" id="button_click_1" value="1">
+						<label for="button_click_1">Face</label>
+						<input onchange="elementChange(this)" type="radio" name="button_click" id="button_click_2" value="2">
+						<label for="button_click_2">Brightness</label>
+						<input onchange="elementChange(this)" type="radio" name="button_click" id="button_click_3" value="3">
+						<label for="button_click_3">Screen Saver</label>
+					</fieldset>
+				</div>
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+					<label for="button_hold_group">Button Hold <span class="unit">(1.5 s)</span></label>
+				</div>
+				<div class="dispInline">
+					<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="button_hold_group">
+						<input onchange="elementChange(this)" type="radio" name="button_hold" id="button_hold_0" value="0">
+						<label for="button_hold_0">Nothing</label>
+						<input onchange="elementChange(this)" type="radio" name="button_hold" id="button_hold_1" value="1">
+						<label for="button_hold_1">Display</label>
+						<input onchange="elementChange(this)" type="radio" name="button_hold" id="button_hold_2" value="2">
+						<label for="button_hold_2">Face</label>
+						<input onchange="elementChange(this)" type="radio" name="button_hold" id="button_hold_3" value="3">
+						<label for="button_hold_3">Brightness</label>
+						<input onchange="elementChange(this)" type="radio" name="button_hold" id="button_hold_4" value="4">
+						<label for="button_hold_4">Screen Saver</label>
+					</fieldset>
+				</div>
+				<div class="clearFloats"></div>
+				<p class="hint">A short click does what Button Click says. Holding the button for half a second turns the
+				displays on or off until the next scheduled change. With Button Hold set, that happens when you let go
+				before 1.5 seconds, and holding on does what Button Hold says. Face goes to the next clock face in name order.</p>
+			</div>
+			<div id="face_effect_container">
+				<div class="clearFloats"></div>
+				<div class="dispInlineLabel">
+					<label for="face_effect_group">FX behind the digits (not live)</label>
+				</div>
+				<div class="dispInline">
+					<fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="face_effect_group">
+						<input onchange="elementChange(this)" type="radio" name="face_effect" id="face_effect_0" value="0">
+						<label for="face_effect_0">Nothing</label>
+						<input onchange="elementChange(this)" type="radio" name="face_effect" id="face_effect_1" value="1">
+						<label for="face_effect_1">Snow</label>
+						<input onchange="elementChange(this)" type="radio" name="face_effect" id="face_effect_2" value="2">
+						<label for="face_effect_2">Rain</label>
+						<input onchange="elementChange(this)" type="radio" name="face_effect" id="face_effect_3" value="3">
+						<label for="face_effect_3">Stars</label>
+					</fieldset>
+				</div>
+				<div class="clearFloats"></div>
+				<p class="hint">Moves over the dark background of a clock face. Nothing shows on a face without one.</p>
+			</div>
+			<div data-role="fieldcontain">
+				<label for="time_zone">Timezone Definition</label> <input maxlength="80"
+					onblur="elementBlur(this);return false;" type="text" id="time_zone"
+					data-mini="true" />
+			</div>
+			<div class="clearFloats"></div>
+			<p class="hint">Find your area in <a target="_blank" rel="noopener noreferrer" href="https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv">this list</a>
+			and copy the text from its second column, without the quotes, such as <code>EST5EDT,M3.2.0,M11.1.0</code>
+			for America/New_York. It tells the clock its offset from UTC and when daylight saving time starts and ends.</p>
+		</form>
+	</div>
+</div>
