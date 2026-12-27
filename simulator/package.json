@@ -1,0 +1,20 @@
+{
+    "name": "ipstube-sim",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Simulator for the EleksTubeIPS web UI and the six IPSTube displays",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "reset": "node server.js --reset",
+        "review": "node review.mjs",
+        "model": "node lib/firmware-model.js",
+        "test": "node --test test/"
+    },
+    "dependencies": {
+        "busboy": "^1.6.0",
+        "express": "^4.21.2",
+        "ws": "^8.18.0"
+    }
+}

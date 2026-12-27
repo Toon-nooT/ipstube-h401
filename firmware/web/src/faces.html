@@ -1,0 +1,155 @@
+        <div data-role="page" id="Clock Faces">
+            <link rel="stylesheet" href="/theme.css">
+            <script src="/theme.js"></script>
+            <link rel="stylesheet" href="/secrets.css">
+            <script src="/secrets.js"></script>
+            <link rel="stylesheet" href="/thumbnails.css">
+            <script src="/facepack.js"></script>
+            <link rel="stylesheet" href="/facecolor.css">
+            <script src="/facecolor.js"></script>
+            <link rel="stylesheet" href="/livefaces.css">
+            <script src="/livefaces.js"></script>
+            <script src="/thumbnails.js"></script>
+            <link rel="stylesheet" href="/facebrowser.css">
+            <script src="/facebrowser.js"></script>
+            <link rel="stylesheet" href="/facelist.css">
+            <script src="/facelist.js"></script>
+            <div data-role="header" data-position="fixed">
+                <h1>Clock Faces</h1>
+				<a href="#mainMenu" data-rel="main-menu-panel" class="ui-btn ui-btn-left ui-btn-icon-notext ui-icon-bars ui-corner-all"></a>
+		        <a href="https://github.com/Toon-nooT/ipstube-h401/blob/main/firmware/docs/user-guide.md#clock-faces" target="_blank" title="Help" class="ui-btn ui-btn-right ui-btn-icon-notext ui-icon-info ui-corner-all"></a>
+		        <a href="#" onclick="toggleTheme();return false;" title="Theme: light, dark, or follow system" class="ui-btn ui-btn-right ui-btn-icon-notext ui-icon-theme ui-corner-all"></a>
+            </div>
+            <div data-role="content">
+                <form id="upload_card" onsubmit="return false;">
+                    <div class="upload-buttons">
+                        <a href="#" id="face_browser_button" onclick="FaceBrowser.open();return false;" data-role="button">Get more faces</a>
+                        <a href="#" onclick="$('#upload_face_popup').popup('open');return false;" data-role="button" data-rel="popup" data-position-to="window" data-transition="pop">Upload</a>
+                    </div>
+                    <p class="hint"><b>Get more faces</b> takes you through it: 500 to choose from, with previews. <b>Upload</b> is for a single file.
+                    Free space: <span id="fs_free_text">...</span><span id="fs_free" hidden>...</span>.</p>
+                </form>
+                <!-- A few settings of the Clock page, to try with a face: facelist.js asks for them -->
+                <form id="quick_settings" onsubmit="return false;">
+                    <div class="dispInlineLabel">
+                        <label for="quick_show">Display</label>
+                    </div>
+                    <div class="dispInline">
+                        <fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="quick_show">
+                            <input onchange="elementChange(this);setVisibility('quick_time', this, ['0']);setVisibility('quick_date', this, ['1']);" type="radio" name="time_or_date" id="quick_display_time" value="0">
+                            <label for="quick_display_time">Time</label>
+                            <input onchange="elementChange(this);setVisibility('quick_time', this, ['0']);setVisibility('quick_date', this, ['1']);" type="radio" name="time_or_date" id="quick_display_date" value="1">
+                            <label for="quick_display_date">Date</label>
+                            <input onchange="elementChange(this);setVisibility('quick_time', this, ['0']);setVisibility('quick_date', this, ['1']);" type="radio" name="time_or_date" id="quick_display_weather" value="2">
+                            <label for="quick_display_weather">Weather</label>
+                            <input onchange="elementChange(this);setVisibility('quick_time', this, ['0']);setVisibility('quick_date', this, ['1']);" type="radio" name="time_or_date" id="quick_display_slides" value="3">
+                            <label for="quick_display_slides">Slides</label>
+                        </fieldset>
+                    </div>
+                    <div id="quick_time" style="display: none;">
+                        <div class="clearFloats"></div>
+                        <div class="dispInlineLabel">
+                            <label for="hour_format">Time</label>
+                        </div>
+                        <div class="dispInline">
+                            <input onchange="elementChange(this)" type="checkbox" data-role="flipswitch" name="hour_format" id="hour_format"
+                                data-on-text="12H" data-off-text="24H" data-wrapper-class="custom-label-flipswitch">
+                        </div>
+                        <div class="dispInline">
+                            <select onchange="elementChange(this)" type="picklist" id="four_digit_display" data-mini="true" title="Number of digits">
+                                <option value="0">Six digits</option>
+                                <option value="1">Four, and AM/PM</option>
+                                <option value="2">Four, and weather</option>
+                                <option value="3">Four, and a picture</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="quick_date" style="display: none;">
+                        <div class="clearFloats"></div>
+                        <div class="dispInlineLabel">
+                            <label for="date_format">Date</label>
+                        </div>
+                        <div class="dispInline">
+                            <select onchange="elementChange(this)" type="picklist" id="date_format" data-mini="true">
+                                <option value="0">DD-MM-YY</option>
+                                <option value="1">MM-DD-YY</option>
+                                <option value="2">YY-MM-DD</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="clearFloats"></div>
+                    <div class="dispInlineLabel">
+                        <label for="quick_effect">FX behind the digits (not live)</label>
+                    </div>
+                    <div class="dispInline">
+                        <fieldset data-role="controlgroup" data-type="horizontal" data-mini="true" id="quick_effect">
+                            <input onchange="elementChange(this)" type="radio" name="face_effect" id="quick_face_effect_0" value="0">
+                            <label for="quick_face_effect_0">Nothing</label>
+                            <input onchange="elementChange(this)" type="radio" name="face_effect" id="quick_face_effect_1" value="1">
+                            <label for="quick_face_effect_1">Snow</label>
+                            <input onchange="elementChange(this)" type="radio" name="face_effect" id="quick_face_effect_2" value="2">
+                            <label for="quick_face_effect_2">Rain</label>
+                            <input onchange="elementChange(this)" type="radio" name="face_effect" id="quick_face_effect_3" value="3">
+                            <label for="quick_face_effect_3">Stars</label>
+                        </fieldset>
+                    </div>
+                </form>
+                <fieldset data-role="controlgroup" data-type="horizontal" data-mini="true">
+                    <input onchange="elementChange(this)" type="radio" name="file_set" id="face_files_view" value="faces">
+                    <label for="face_files_view">Clock Faces</label>
+                    <input onchange="elementChange(this)" type="radio" name="file_set" id="weather_files_view" value="weather">
+                    <label for="weather_files_view">Weather Icons</label>
+                    <input onchange="elementChange(this)" type="radio" name="file_set" id="slides_files_view" value="slides">
+                    <label for="slides_files_view">Slide Show</label>
+                </fieldset>
+                <p class="hint" id="rotation_note"><b>In rotation</b>: a face with this tick takes its turn when the clock <b>rotates</b> its faces, which you turn on
+                on the Clock page. Take the tick away for one you don't want to see by itself, such as a Halloween face. It stays on the clock, and you can
+                still choose it here. <span id="rotation_now"></span></p>
+                <p id="file_error"></p>
+                <ul id="face_files" data-role="listview" data-inset="true" data-split-icon="trash" HideSelection="false">
+                </ul>
+                <div class="clearFloats"></div>
+                <div data-role="popup" id="delete_face_popup" class="ui-content" style="max-width:340px; padding-bottom:2em;">
+                    <h3>Delete file?</h3>
+                    <p id="delete_face_text">Some text</p>
+                    <form action="/delete_face" method="DELETE" id="delete_face_form">
+                        <input type="hidden" value="filename" id="delete_face_file">
+                        <input type="button" value="Delete" onclick="deleteFace(); return true;" data-rel="back" data-theme="b" data-icon="check" data-inline="true" data-mini="true">
+                        <a href="#" data-role="button" data-rel="back" data-inline="true" data-mini="true">Cancel</a>
+                    </form>
+                </div>
+                <div data-role="popup" id="face_color_popup" class="ui-content" data-overlay-theme="b">
+                    <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+                    <h3>Color: <span id="face_color_name"></span></h3>
+                    <p id="face_color_loading">Loading the preview...</p>
+                    <canvas id="face_color_preview" width="1" height="1"></canvas>
+                    <div class="face-color-hue">
+                        <label for="face_color_hue">Hue (degrees)</label>
+                        <input type="range" id="face_color_hue" min="0" max="359" step="1" value="0" data-mini="true">
+                    </div>
+                    <label for="face_color_strength">Strength, to color a white or grey face (%)</label>
+                    <input type="range" id="face_color_strength" min="0" max="100" step="1" value="0" data-mini="true">
+                    <div id="face_color_live" style="display:none">
+                        <label for="face_color_speed">Speed (%)</label>
+                        <input type="range" id="face_color_speed" min="25" max="200" step="5" value="100" data-mini="true">
+                        <label for="face_color_readability" id="face_color_readability_label">Readability (%)</label>
+                        <input type="range" id="face_color_readability" min="0" max="100" step="5" value="0" data-mini="true">
+                        <p class="hint">If the clock has this face on, it follows the sliders right away.</p>
+                    </div>
+                    <p id="face_color_error" class="error"></p>
+                    <input type="button" id="face_color_save" value="Save &amp; Use" data-theme="b" data-icon="check" data-inline="true" data-mini="true">
+                    <input type="button" id="face_color_reset" value="Reset" data-icon="back" data-inline="true" data-mini="true">
+                    <p class="hint">Reset shows the face as it was uploaded; Save &amp; Use keeps that.</p>
+                </div>
+                <div data-role="popup" id="upload_face_popup" class="ui-content" style="max-width:340px; padding-bottom:2em;">
+                    <form action="/upload_face" method="POST" id="faces_form">
+                        <div class="dispInlineLabel">
+                            <label for="face_file">Face file</label>
+                            <input type="file" accept=".gz,.xz,application/gzip" name="face_file" id="face_file" data-clear-btn="true"/>
+                            <input type="button" value="Upload" data-inline="true" data-mini="true" onclick="uploadFace();"/>
+                            <a href="#" data-role="button" data-rel="back" data-inline="true" data-mini="true">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>

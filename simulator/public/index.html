@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPSTube simulator</title>
+<link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<main>
+    <section class="clock-side">
+        <header>
+            <h1>IPSTube simulator</h1>
+            <span id="conn" class="pill">connecting…</span>
+        </header>
+
+        <div class="clock" id="clock" aria-label="The six displays">
+            <div class="tubes" id="tubes"></div>
+            <div class="base">
+                <button id="button" class="hw-button" title="The clock's button: click, or hold for 0.5 s. Space bar works too.">button</button>
+            </div>
+        </div>
+
+        <div class="readout" id="readout"></div>
+
+        <div class="controls">
+            <fieldset>
+                <legend>Time</legend>
+                <div class="row">
+                    <span id="simTime" class="mono"></span>
+                </div>
+                <div class="row">
+                    <button data-shift="-3600">−1 h</button>
+                    <button data-shift="-60">−1 min</button>
+                    <button data-shift="60">+1 min</button>
+                    <button data-shift="3600">+1 h</button>
+                    <button id="timeNow">now</button>
+                </div>
+                <div class="row">
+                    <label>speed
+                        <select id="speed">
+                            <option value="1">1×</option>
+                            <option value="10">10×</option>
+                            <option value="60">60×</option>
+                            <option value="600">600×</option>
+                        </select>
+                    </label>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Clock</legend>
+                <div class="row">
+                    <button id="saverNow" title="As if the screen saver delay ran out">start screen saver</button>
+                </div>
+                <div class="row">
+                    <label title="A face change unpacks the set into flash on the real clock and freezes the displays on a progress meter. The duration is an estimate (~120 KB/s of unpacked BMPs).">
+                        <input type="checkbox" id="unpackDelay" checked> simulate unpack time
+                    </label>
+                </div>
+            </fieldset>
+        </div>
+
+        <p class="note">
+            Settings come from the firmware sources (<a href="model.json" target="_blank">model</a>);
+            the displays follow <code>IPSClock::loop()</code>. Not simulated: weather data, MQTT,
+            the precise look of status text and the meter, display timing.
+        </p>
+    </section>
+
+    <section class="ui-side">
+        <iframe id="webui" title="The clock's web UI"></iframe>
+    </section>
+</main>
+<!-- The Files page's recolouring math (feature/face-color), for faces with a saved colour -->
+<script src="/facecolor.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

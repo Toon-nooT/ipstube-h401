@@ -1,0 +1,28 @@
+/* Previews in the list of clock faces, see thumbnails.js. Their place and size are in facelist.css. */
+#face_files .face-thumb.face-thumb-ready {
+    animation: face-thumb-in .2s;
+}
+
+#face_files .face-thumb.face-thumb-instant {
+    animation: none;
+}
+
+@keyframes face-thumb-in {
+    from { opacity: 0; }
+}
+
+/* A hint that something is coming, without moving the list around */
+#face_files li.face-thumb-loading > a:first-child::before {
+    content: "";
+    position: absolute;
+    left: 1em; right: 3.5em; bottom: .35em;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: .35;
+    animation: face-thumb-pulse 1s linear infinite;
+}
+
+@keyframes face-thumb-pulse {
+    from { transform: translateX(-30%); }
+    to { transform: translateX(30%); }
+}
